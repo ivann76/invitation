@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffedf4">
+    <title>A Very Important Question 💌</title>
+    <style>
+        :root {
+            font-family: ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+            color: #653449
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            background: radial-gradient(circle at 20% 20%, #fff 0, #ffe8f1 50%, #ffd5e5 100%);
+            display: grid;
+            place-items: center;
+            overflow-x: hidden;
+            padding: 24px 0
+        }
+
+        .heart {
+            position: fixed;
+            opacity: .5;
+            animation: float 9s linear infinite;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh) rotate(0)
+            }
+
+            to {
+                transform: translateY(-20vh) rotate(40deg)
+            }
+        }
+
+        main {
+            position: relative;
+            width: min(92vw, 540px);
+            padding: 36px 25px 30px;
+            background: #ffffffeb;
+            border: 2px solid white;
+            border-radius: 32px;
+            box-shadow: 0 24px 80px #c85d8840;
+            text-align: center;
+            z-index: 2
+        }
+
+        .emoji {
+            font-size: 64px;
+            animation: bob 2.5s ease-in-out infinite
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-9px) rotate(5deg)
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 50px;
+            background: #ffe1ed;
+            color: #d94b83;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.2px
+        }
+
+        h1 {
+            font-size: clamp(27px, 6vw, 42px);
+            line-height: 1.15;
+            margin: 19px 0 12px
+        }
+
+        p {
+            line-height: 1.6;
+            color: #9b6c80;
+            margin: 0 auto 20px;
+            max-width: 390px
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            min-height: 76px;
+            flex-wrap: wrap
+        }
+
+        button {
+            border: 0;
+            border-radius: 999px;
+            padding: 15px 24px;
+            font: 800 15px ui-rounded, 'Trebuchet MS', sans-serif;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform .18s, box-shadow .18s
+        }
+
+        button.primary {
+            background: linear-gradient(135deg, #ff5a98, #ee367d);
+            color: white;
+            box-shadow: 0 10px 25px #ff5a9860
+        }
+
+        button.primary:hover {
+            transform: scale(1.04)
+        }
+
+        button.secondary {
+            background: #f4e7ed;
+            color: #946779
+        }
+
+        .runaway {
+            position: relative;
+            z-index: 6
+        }
+
+        .runaway.escaping {
+            position: fixed;
+            transition: left .13s ease-out, top .13s ease-out;
+            box-shadow: 0 8px 20px #b4638530
+        }
+
+        .status {
+            min-height: 23px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #d24d82;
+            margin-top: 10px
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #b98a9e;
+            margin-top: 11px
+        }
+
+        .step {
+            display: none
+        }
+
+        .step.active {
+            display: block
+        }
+
+        .progress {
+            font-size: 12px;
+            color: #d94b83;
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin: 0 0 10px
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 15px 0
+        }
+
+        .choice {
+            border: 2px solid #f6d5e2;
+            background: #fff8fb;
+            color: #71445a;
+            border-radius: 18px;
+            min-height: 65px;
+            padding: 10px 9px;
+            line-height: 1.35;
+            white-space: normal
+        }
+
+        .choice.selected {
+            border-color: #f24789;
+            background: #ffe1ed;
+            color: #be316d;
+            box-shadow: 0 0 0 2px #ffd4e5 inset
+        }
+
+        .choice:hover {
+            transform: translateY(-2px)
+        }
+
+        .custom {
+            width: 100%;
+            border: 2px solid #f6d5e2;
+            border-radius: 14px;
+            padding: 13px 15px;
+            font: inherit;
+            color: #653449;
+            background: white;
+            outline: none;
+            margin: 3px 0 15px
+        }
+
+        .custom:focus {
+            border-color: #f24789
+        }
+
+        .custom::placeholder {
+            color: #bc9dac
+        }
+
+        label.field-label {
+            display: block;
+            text-align: left;
+            color: #946779;
+            font-weight: 800;
+            font-size: 13px;
+            margin: 12px 0 6px
+        }
+
+        input[type=date],
+        input[type=time] {
+            width: 100%;
+            border: 2px solid #f6d5e2;
+            border-radius: 14px;
+            padding: 13px;
+            font: inherit;
+            color: #653449;
+            background: white;
+            min-width: 0
+        }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 15px
+        }
+
+        .summary {
+            background: #fff4f8;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            margin: 19px 0;
+            line-height: 1.8;
+            overflow-wrap: anywhere
+        }
+
+        .summary b {
+            color: #d83c7a
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #ab7991;
+            margin-top: 8px
+        }
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 15px;
+            z-index: 20;
+            pointer-events: none;
+            animation: fall 3.5s linear forwards
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(800deg);
+                opacity: 0
+            }
+        }
+
+        @media(max-width:450px) {
+            main {
+                padding: 27px 16px
+            }
+
+            .buttons {
+                gap: 9px
+            }
+
+            button {
+                padding: 14px 18px
+            }
+
+            .options {
+                gap: 8px
+            }
+
+            .choice {
+                font-size: 13px
+            }
+
+            .emoji {
+                font-size: 55px
+            }
+
+            .date-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .back-link {
+            display: block;
+            margin: 8px auto 0;
+            padding: 8px 12px;
+            background: transparent;
+            color: #ac6a88;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            box-shadow: none
+        }
+
+        .back-link:hover {
+            color: #ed3f84
+        }
+
+        .runaway {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section id="invite" class="step active">
+            <div class="emoji">🥹💐</div>
+            <div class="tag">OFFICIAL DATE REQUEST</div>
+            <h1>Will you go on a date with me? 💗</h1>
+            <p>I promise good food, terrible jokes, and someone who will absolutely steal your fries. 🍟</p>
+            <div class="buttons"><button class="primary" id="yes">可以啊 我很乐意 💖</button><button
+                    class="secondary runaway">我才不要！🙄</button></div>
+            <div class="status" aria-live="polite">Choose wisely… 👀</div>
+            <div class="footer">P.S. One of these buttons is a little shy.</div>
+        </section>
+        <section id="location" class="step">
+            <div class="progress">STEP 1 OF 3 · WHERE?</div>
+            <div class="emoji">📍💞</div>
+            <h1>Where are we going?</h1>
+            <p>Pick our date vibe. Yes, you get to choose. I'm generous like that. 😌</p>
+            <div class="options" data-group="location"><button class="choice" data-value="Cozy café ☕">☕ Cozy
+                    café</button><button class="choice" data-value="Shopping mall 🛍️">🛍️ Shopping mall</button><button
+                    class="choice" data-value="Park / outdoors 🌳">🌳 Park / outdoors</button><button class="choice"
+                    data-value="Surprise me 🎁">🎁 Surprise me!</button></div><input class="custom" id="locationCustom"
+                placeholder="Or type a specific place (optional)" maxlength="100" aria-label="Specific location">
+            <div class="buttons"><button class="primary" data-next="food">Next: Food 🍕</button><button
+                    class="secondary runaway">Cancel 😈</button></div>
+            <div class="status" aria-live="polite"></div>
+        </section>
+        <section id="food" class="step">
+            <div class="progress">STEP 2 OF 3 · FOOD</div>
+            <div class="emoji">🍣🍕</div>
+            <h1>What are we eating?</h1>
+            <p>Important compatibility test: can we agree on dinner? 👀</p>
+            <div class="options" data-group="food"><button class="choice" data-value="Japanese 🍣">🍣
+                    Japanese</button><button class="choice" data-value="Korean BBQ 🥩">🥩 Korean BBQ</button><button
+                    class="choice" data-value="Western / Italian 🍝">🍝 Western / Italian</button><button class="choice"
+                    data-value="Anything you pick 😋">😋 You pick!</button></div><input class="custom" id="foodCustom"
+                placeholder="Or suggest something else (optional)" maxlength="100" aria-label="Other food">
+            <div class="buttons"><button class="primary" data-next="when">Next: When? 📅</button><button
+                    class="secondary runaway">Cancel 😈</button></div><button class="back-link" data-back="location">←
+                Change location</button>
+            <div class="status" aria-live="polite"></div>
+        </section>
+        <section id="when" class="step">
+            <div class="progress">STEP 3 OF 3 · WHEN?</div>
+            <div class="emoji">📅💌</div>
+            <h1>When's our date?</h1>
+            <p>Time to make this official(ish). Pick the day and time! ⏰</p>
+            <div class="date-grid">
+                <div><label class="field-label" for="date">Date</label><input type="date" id="date"></div>
+                <div><label class="field-label" for="time">Time</label><input type="time" id="time" value="19:00"></div>
+            </div>
+            <div class="buttons"><button class="primary" id="confirm">Confirm our date 💘</button><button
+                    class="secondary runaway">Cancel 😈</button></div>
+            <div class="status" aria-live="polite"></div><button class="back-link" data-back="food">← Change
+                food</button>
+            <div class="hint">No pressure… except the Cancel button has other plans.</div>
+        </section>
+        <section id="done" class="step">
+            <div class="emoji">🥳💖</div>
+            <div class="tag">IT'S A DATE!</div>
+            <h1>YAAAAAY!! 💘</h1>
+            <p>Contract signed with zero legal authority. But I'm excited anyway! 😂</p>
+            <div class="summary" id="summary"></div>
+            <div class="buttons"><button class="primary" id="share">💌 Share our date plan</button><button
+                    class="secondary runaway">Cancel date 😈</button></div>
+            <div class="status" aria-live="polite">Send me this so I know where to show up! ✨</div>
+            <div class="hint">Your date preferences are saved to a private Google Sheet for the website owner.</div>
+        </section>
+    </main>
+    <script>
+        // Paste your deployed Google Apps Script Web App URL here.
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxry41adN3zxQXqTPW5myV-MDN1Oaqv-nXUdb0TopP2-Hq6rJlj83cd1c-mRfsbcro1/exec';
+        const steps = [...document.querySelectorAll('.step')], selections = { location: '', food: '' }; let attempts = 0, lastMove = 0; const lines = ['Nice try 😏', 'Nope! Too slow 🏃‍♀️', 'That button has commitment issues 💀', 'Are you seriously chasing it? 😂', 'Just press the pink button 💖', 'Cancellation is currently unavailable 😌', 'You almost got me! 🫣'];
+        function show(id) { document.querySelectorAll('.runaway').forEach(b => { b.classList.remove('escaping'); b.style.left = ''; b.style.top = '' }); steps.forEach(s => s.classList.toggle('active', s.id === id)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+        function dodge(b) { const now = Date.now(); if (now - lastMove < 110) return; lastMove = now; attempts++; const w = b.offsetWidth, h = b.offsetHeight, pad = 12, maxX = Math.max(pad, innerWidth - w - pad), maxY = Math.max(pad, innerHeight - h - pad), current = b.getBoundingClientRect(); let x = pad, y = pad; for (let i = 0; i < 28; i++) { x = pad + Math.random() * Math.max(0, maxX - pad); y = pad + Math.random() * Math.max(0, maxY - pad); if (Math.hypot(x - current.left, y - current.top) > Math.min(180, innerWidth * .43)) break } b.classList.add('escaping'); b.style.left = x + 'px'; b.style.top = y + 'px'; const status = b.closest('section').querySelector('.status'); if (status) status.textContent = lines[(attempts - 1) % lines.length] }
+        document.querySelectorAll('.runaway').forEach(b => { b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') dodge(b) }); b.addEventListener('pointerdown', e => { e.preventDefault(); dodge(b) }); b.addEventListener('click', e => { e.preventDefault(); dodge(b) }); b.addEventListener('focus', () => dodge(b)); b.addEventListener('touchstart', e => { e.preventDefault(); dodge(b) }, { passive: false }) });
+        function confetti() { for (let i = 0; i < 90; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = ['#ff5797', '#ffc857', '#a48cff', '#7cdbc5', '#fff'][i % 5]; c.style.animationDelay = Math.random() * 1.1 + 's'; c.style.animationDuration = 2.2 + Math.random() * 2 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 5500) } }
+        document.getElementById('yes').addEventListener('click', () => { show('location'); confetti() });
+        document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => { const group = b.closest('[data-group]').dataset.group; selections[group] = b.dataset.value; b.parentElement.querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c === b)); document.getElementById(group + 'Custom').value = '' }));
+        document.querySelectorAll('.custom').forEach(input => input.addEventListener('input', () => { if (input.value.trim()) { const group = input.id.replace('Custom', ''); selections[group] = ''; document.querySelectorAll('[data-group="' + group + '"] .choice').forEach(b => b.classList.remove('selected')) } }));
+        function chosen(group) { return document.getElementById(group + 'Custom').value.trim() || selections[group] }
+        document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
+        document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { const group = b.closest('section').id; if (!chosen(group)) { b.closest('section').querySelector('.status').textContent = 'Pick one first, pretty please! 🥺'; return } show(b.dataset.next) }));
+        const date = document.getElementById('date'); date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        function dateLabel() { const [y, m, d] = date.value.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }
+        function plan() { return `💘 IT'S A DATE! 💘\n📍 Place: ${chosen('location')}\n🍽️ Food: ${chosen('food')}\n📅 Date: ${dateLabel()}\n⏰ Time: ${document.getElementById('time').value}\n\nSee you there! 🥰` }
+        async function saveBookingToGoogleSheets() {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')) {
+                throw new Error('Please add your Google Apps Script Web App URL in index.html first.');
+            }
+            const payload = {
+                location: chosen('location'),
+                food: chosen('food'),
+                date: date.value,
+                time: document.getElementById('time').value
+            };
+            // Apps Script accepts this simple request without a CORS preflight.
+            // no-cors means the browser cannot read Google's response, but it can send the submission.
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        document.getElementById('confirm').addEventListener('click', async () => {
+            const status = document.querySelector('#when .status');
+            const confirmButton = document.getElementById('confirm');
+            if (!date.value || !document.getElementById('time').value) { status.textContent = 'Pick a date AND a time first! 🥺'; return; }
+            if (date.value < date.min) { status.textContent = 'Time travel is not part of this date! 🛸'; return; }
+            if (!chosen('location') || !chosen('food')) { status.textContent = 'Please choose a location and food first! 🥺'; return; }
+
+            confirmButton.disabled = true;
+            confirmButton.textContent = 'Saving your date... 💌';
+            try {
+                await saveBookingToGoogleSheets();
+                const box = document.getElementById('summary');
+                box.replaceChildren();
+                [['📍 Location', chosen('location')], ['🍽️ Food', chosen('food')], ['📅 Date', dateLabel()], ['⏰ Time', document.getElementById('time').value]].forEach(([label, value]) => {
+                    const div = document.createElement('div'), b = document.createElement('b');
+                    b.textContent = label + ': ';
+                    div.append(b, document.createTextNode(value));
+                    box.append(div);
+                });
+                show('done');
+                confetti();
+                document.querySelector('#done .status').textContent = 'Your date preferences have been submitted! 💌';
+            } catch (error) {
+                status.textContent = 'Could not submit right now. Please try again. 🥺';
+                console.error('Google Sheets submission error:', error);
+            } finally {
+                confirmButton.disabled = false;
+                confirmButton.textContent = 'Confirm our date 💘';
+            }
+        });
+        document.getElementById('share').addEventListener('click', async () => { const message = plan(); if (navigator.share) { try { await navigator.share({ title: "It's a date! 💘", text: message }); return } catch (e) { if (e.name === 'AbortError') return } } try { await navigator.clipboard.writeText(message); document.querySelector('#done .status').textContent = 'Copied! Send it to your date 💌' } catch (e) { document.querySelector('#done .status').textContent = 'Screenshot the plan and send it! 📸' } });
+        for (let i = 0; i < 17; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = ['💗', '💕', '💖', '✨'][i % 4]; h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = 12 + Math.random() * 20 + 'px'; h.style.animationDelay = -Math.random() * 10 + 's'; h.style.animationDuration = 7 + Math.random() * 8 + 's'; document.body.appendChild(h) }
+    </script>
+</body>
+
+</html>
