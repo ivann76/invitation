@@ -213,6 +213,57 @@
             -webkit-user-select: none
         }
 
+        /* Final "cancel" button: secretly says "爱你哦" */
+        .lovebtn {
+            display: inline-grid;
+            place-items: center;
+            --grow: 1;
+            transform: scale(var(--grow));
+            transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), background .3s, border-color .3s, box-shadow .3s, color .3s
+        }
+
+        .lovebtn:hover {
+            transform: scale(var(--grow))
+        }
+
+        .lovebtn .lb-cancel,
+        .lovebtn .lb-love {
+            grid-area: 1 / 1;
+            transition: opacity .3s, transform .45s cubic-bezier(.34, 1.56, .64, 1)
+        }
+
+        .lovebtn .lb-love {
+            opacity: 0;
+            transform: scale(.3);
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .lovebtn.revealed {
+            background: linear-gradient(135deg, var(--crimson-d), var(--crimson));
+            border-color: #ff6b8a;
+            color: #fff;
+            box-shadow: 0 0 0 1px #ff6b8a88 inset, 0 10px 34px #e11d4899
+        }
+
+        .lovebtn.revealed .lb-cancel {
+            opacity: 0;
+            transform: scale(.3)
+        }
+
+        .lovebtn.revealed .lb-love {
+            opacity: 1;
+            transform: scale(1.35)
+        }
+
+        .lovebtn.pulse {
+            animation: lovepulse .35s ease
+        }
+
+        @keyframes lovepulse {
+            50% { filter: brightness(1.25) }
+        }
+
         /* Warning modal */
         .warn-overlay {
             position: fixed;
@@ -546,7 +597,7 @@
             <p id="finalText"></p>
             <div class="datebadge">📅 记住这一天：<b>2026年12月6日</b> · 星期日</div>
             <div class="summary" id="summary"></div>
-            <div class="buttons"><button class="secondary runaway">取消约会 😈</button></div>
+            <div class="buttons"><button class="secondary lovebtn" id="loveBtn" type="button"><span class="lb-cancel">取消约会 😈</span><span class="lb-love">爱你哦 💖</span></button></div>
             <div class="status" aria-live="polite">你的回答已经送达啦！💌</div>
             <div class="hint">你的回答已保存到网站主人的私人 Google 表格。</div>
         </section>
@@ -696,6 +747,22 @@
         document.getElementById('warnOk').addEventListener('click', closeWarn);
         warnOverlay.addEventListener('click', e => { if (e.target === warnOverlay) closeWarn() });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWarn() });
+
+        // Final "cancel" button: pressing it grows the button and reveals "爱你哦"
+        (() => {
+            const b = document.getElementById('loveBtn');
+            const status = document.querySelector('#final .status');
+            const lines = ['这才不是取消按钮，是爱你哦 💖', '还想取消吗？爱你哦 🥰', '按钮越来越大了，因为爱你哦 💘', '取消不了啦，只有爱你哦 😘'];
+            let n = 0;
+            b.addEventListener('click', () => {
+                n++;
+                b.classList.add('revealed');
+                b.style.setProperty('--grow', Math.min(1.9, 1 + n * .22));
+                b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+                status.textContent = lines[Math.min(n - 1, lines.length - 1)];
+                if (n === 1) confetti();
+            });
+        })();
 
         for (let i = 0; i < 17; i++) {
             const h = document.createElement('span'); h.className = 'heart';
