@@ -202,6 +202,85 @@
             -webkit-user-select: none
         }
 
+        /* Fake button: looks inactive, shows a hint when pressed */
+        button.noclick,
+        button.noclick:hover,
+        button.noclick:active {
+            cursor: not-allowed;
+            opacity: .55;
+            transform: none;
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        /* Warning modal */
+        .warn-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #000000b8;
+            backdrop-filter: blur(3px)
+        }
+
+        .warn-overlay.show {
+            display: flex
+        }
+
+        .warn-box {
+            width: min(92vw, 380px);
+            padding: 26px 22px 22px;
+            border-radius: 20px;
+            border: 2px solid #f5b301;
+            background: linear-gradient(160deg, #2a1204, #14070a);
+            box-shadow: 0 0 0 4px #f5b30133, 0 0 50px #f5b30166, 0 20px 60px #000;
+            text-align: center;
+            animation: warnshake .45s ease
+        }
+
+        @keyframes warnshake {
+            0%, 100% { transform: translateX(0) }
+            20% { transform: translateX(-10px) }
+            40% { transform: translateX(10px) }
+            60% { transform: translateX(-6px) }
+            80% { transform: translateX(6px) }
+        }
+
+        .warn-icon {
+            font-size: 52px;
+            line-height: 1;
+            animation: warnpulse 1s ease-in-out infinite
+        }
+
+        @keyframes warnpulse {
+            50% { transform: scale(1.15) }
+        }
+
+        .warn-title {
+            margin: 10px 0 8px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #f5b301
+        }
+
+        .warn-text {
+            margin: 0 auto 18px;
+            color: #fff;
+            font-style: normal;
+            font-size: 16px;
+            line-height: 1.7
+        }
+
+        button.warn-ok {
+            background: #f5b301;
+            color: #1a0a00;
+            box-shadow: 0 8px 24px #f5b30055
+        }
+
         .status {
             min-height: 23px;
             font-size: 13px;
@@ -452,7 +531,8 @@
                     data-value="有点太早了，再了解一下 🕯️">🕯️ 有点太早了，想再了解一下</button><button class="choice"
                     data-value="我想先聊聊 💬">💬 我想先聊聊</button></div><input class="custom" id="gfNote"
                 placeholder="想对我说的话（可选）" maxlength="200" aria-label="想说的话">
-            <div class="buttons"><button class="primary" id="gfSubmit">把答案交给他 💌</button></div><button
+            <div class="buttons"><button class="primary" id="gfSubmit">把答案交给他 💌</button><button
+                    class="secondary noclick" id="gfNo">我才不要做你女友</button></div><button
                 class="back-link" data-back="outfit">← 重新选颜色</button>
             <div class="status" aria-live="polite"></div>
             <div class="hint">不管你怎么选，我都会认真对待。</div>
@@ -471,6 +551,14 @@
             <div class="hint">你的回答已保存到网站主人的私人 Google 表格。</div>
         </section>
     </main>
+    <div class="warn-overlay" id="warnOverlay" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
+        <div class="warn-box">
+            <div class="warn-icon">⚠️</div>
+            <div class="warn-title" id="warnTitle">警告 WARNING</div>
+            <p class="warn-text">这<b>不是按钮</b>！<br>请不要继续按了 🙅‍♀️</p>
+            <button class="warn-ok" id="warnOk">好吧，我知道了</button>
+        </div>
+    </div>
     <script>
         // Paste your deployed Google Apps Script Web App URL here.
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8Q73ivE3VMX6OXcT4FMJ-RANJfapGpqV0qrbsZpWyxV6vHJIRF2IDPv5m_vM3GW38/exec';
@@ -596,6 +684,18 @@
                 status.textContent = '暂时送不出去，请再试一次。🥺'; console.error(e);
             } finally { btn.disabled = false; btn.textContent = '把答案交给他 💌'; }
         });
+
+        // The "no" button is not a real button: it only pops up a warning
+        const warnOverlay = document.getElementById('warnOverlay');
+        const closeWarn = () => warnOverlay.classList.remove('show');
+        document.getElementById('gfNo').addEventListener('click', e => {
+            e.preventDefault();
+            warnOverlay.classList.add('show');
+            document.getElementById('warnOk').focus();
+        });
+        document.getElementById('warnOk').addEventListener('click', closeWarn);
+        warnOverlay.addEventListener('click', e => { if (e.target === warnOverlay) closeWarn() });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWarn() });
 
         for (let i = 0; i < 17; i++) {
             const h = document.createElement('span'); h.className = 'heart';
