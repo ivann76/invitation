@@ -332,6 +332,10 @@
             box-shadow: 0 8px 24px #f5b30055
         }
 
+        .warn-box .buttons {
+            min-height: 0
+        }
+
         .status {
             min-height: 23px;
             font-size: 13px;
@@ -536,7 +540,7 @@
             <div class="status" aria-live="polite"></div>
         </section>
 
-        <!-- 第2步：取消按钮会逃跑 -->
+        <!-- 第2步：取消按钮会弹出确认窗口（两个按钮都是“不取消”） -->
         <section id="food" class="step">
             <div class="progress">第 2 步 / 共 3 步 · 吃什么？</div>
             <div class="emoji">🍷🍽️</div>
@@ -548,7 +552,8 @@
                     tour</button></div><input class="custom" id="foodCustom" placeholder="或者提议别的（可选）"
                 maxlength="100" aria-label="自定义食物">
             <div class="buttons"><button class="primary" data-next="outfit">下一步：穿什么 👗</button><button
-                    class="secondary runaway">取消 😈</button></div><button class="back-link" data-back="location">←
+                    class="secondary" id="foodCancel">取消 😈</button></div><button class="back-link"
+                data-back="location">←
                 重新选活动</button>
             <div class="status" aria-live="polite"></div>
         </section>
@@ -579,8 +584,8 @@
             <p>没有压力，也没有标准答案。我只想知道你真实的感受。🖤</p>
             <div class="options" data-group="gf"><button class="choice" data-value="我也一直在等你问 💖">💖 我也一直在等你问</button><button
                     class="choice" data-value="愿意呀，慢慢来 🌙">🌙 愿意呀，慢慢来</button><button class="choice"
-                    data-value="有点太早了，再了解一下 🕯️">🕯️ 有点太早了，想再了解一下</button><button class="choice"
-                    data-value="我想先聊聊 💬">💬 我想先聊聊</button></div><input class="custom" id="gfNote"
+                    data-value="有点太早了，再了解一下 🕯️">🕯️ 有点太早了，想再了解一下</button><button
+                    class="choice" data-value="我想先聊聊 💬">💬 我想先聊聊</button></div><input class="custom" id="gfNote"
                 placeholder="想对我说的话（可选）" maxlength="200" aria-label="想说的话">
             <div class="buttons"><button class="primary" id="gfSubmit">把答案交给他 💌</button><button
                     class="secondary noclick" id="gfNo">我才不要做你女友</button></div><button
@@ -602,6 +607,8 @@
             <div class="hint">你的回答已保存到网站主人的私人 Google 表格。</div>
         </section>
     </main>
+
+    <!-- 警告弹窗（女朋友问题的“不要”按钮） -->
     <div class="warn-overlay" id="warnOverlay" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
         <div class="warn-box">
             <div class="warn-icon">⚠️</div>
@@ -610,6 +617,20 @@
             <button class="warn-ok" id="warnOk">好吧，我知道了</button>
         </div>
     </div>
+
+    <!-- 确认弹窗（第2步取消）：两个按钮都是“不取消” -->
+    <div class="warn-overlay" id="cancelOverlay" role="alertdialog" aria-modal="true" aria-labelledby="cancelTitle">
+        <div class="warn-box">
+            <div class="warn-icon">🥺</div>
+            <div class="warn-title" id="cancelTitle">确定要取消吗？</div>
+            <p class="warn-text">取消了就没有好吃的了哦…<br>你真的确定吗？</p>
+            <div class="buttons">
+                <button class="warn-ok" data-keep="好孩子，不取消 💖">不取消 💖</button>
+                <button class="warn-ok" data-keep="嘿嘿，就知道你舍不得 🥰">还是不取消 🥰</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Paste your deployed Google Apps Script Web App URL here.
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8Q73ivE3VMX6OXcT4FMJ-RANJfapGpqV0qrbsZpWyxV6vHJIRF2IDPv5m_vM3GW38/exec';
@@ -747,6 +768,20 @@
         document.getElementById('warnOk').addEventListener('click', closeWarn);
         warnOverlay.addEventListener('click', e => { if (e.target === warnOverlay) closeWarn() });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWarn() });
+
+        // Step 2 cancel: confirm dialog where both buttons actually mean "don't cancel"
+        const cancelOverlay = document.getElementById('cancelOverlay');
+        const closeCancel = msg => {
+            cancelOverlay.classList.remove('show');
+            if (msg) document.querySelector('#food .status').textContent = msg;
+        };
+        document.getElementById('foodCancel').addEventListener('click', () => {
+            cancelOverlay.classList.add('show');
+        });
+        cancelOverlay.querySelectorAll('[data-keep]').forEach(b =>
+            b.addEventListener('click', () => closeCancel(b.dataset.keep)));
+        cancelOverlay.addEventListener('click', e => { if (e.target === cancelOverlay) closeCancel() });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCancel() });
 
         // Final "cancel" button: pressing it grows the button and reveals "爱你哦"
         (() => {
