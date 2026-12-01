@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffedf4">
-    <title>A Very Important Question 💌</title>
+    <title>一个很重要的问题 💌</title>
     <style>
         :root {
-            font-family: ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+            font-family: ui-rounded, 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
             color: #653449
         }
 
@@ -104,7 +104,7 @@
             border: 0;
             border-radius: 999px;
             padding: 15px 24px;
-            font: 800 15px ui-rounded, 'Trebuchet MS', sans-serif;
+            font: 800 15px ui-rounded, 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             cursor: pointer;
             touch-action: manipulation;
             transition: transform .18s, box-shadow .18s
@@ -125,6 +125,7 @@
             color: #946779
         }
 
+        /* Cancel mode A: button flies away */
         .runaway {
             position: relative;
             z-index: 6
@@ -134,6 +135,56 @@
             position: fixed;
             transition: left .13s ease-out, top .13s ease-out;
             box-shadow: 0 8px 20px #b4638530
+        }
+
+        /* Cancel mode B: cancel shrinks, next button grows */
+        .shrinker,
+        .grow {
+            --s: 1;
+            font-size: calc(15px * var(--s));
+            padding: calc(15px * var(--s)) calc(24px * var(--s));
+            transition: font-size .3s ease, padding .3s ease, transform .18s, box-shadow .18s
+        }
+
+        .shrinker {
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: #653449aa;
+            z-index: 50;
+            padding: 20px
+        }
+
+        .modal.open {
+            display: grid
+        }
+
+        .modal-card {
+            width: min(92vw, 380px);
+            background: white;
+            border-radius: 28px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 24px 80px #c85d8860;
+            animation: pop .25s ease-out
+        }
+
+        .modal-card h1 {
+            margin: 12px 0 10px;
+            color: #d94b83
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.7);
+                opacity: 0
+            }
         }
 
         .status {
@@ -338,89 +389,183 @@
 
 <body>
     <main>
+        <!-- 邀请：取消按钮会逃跑 -->
         <section id="invite" class="step active">
             <div class="emoji">🥹💐</div>
-            <div class="tag">OFFICIAL DATE REQUEST</div>
-            <h1>Will you go on a date with me? 💗</h1>
-            <p>I promise good food, terrible jokes, and someone who will absolutely steal your fries. 🍟</p>
+            <div class="tag">正式约会邀请</div>
+            <h1>要不要和我去约会？💗</h1>
+            <p>我保证有好吃的、很冷的笑话，还有一个会偷吃你薯条的人。🍟</p>
             <div class="buttons"><button class="primary" id="yes">可以啊 我很乐意 💖</button><button
                     class="secondary runaway">我才不要！🙄</button></div>
-            <div class="status" aria-live="polite">Choose wisely… 👀</div>
-            <div class="footer">P.S. One of these buttons is a little shy.</div>
+            <div class="status" aria-live="polite">想清楚再选哦… 👀</div>
+            <div class="footer">P.S. 其中一个按钮有点害羞。</div>
         </section>
+
+        <!-- 第1步：取消按钮会变小，下一步按钮变大 -->
         <section id="location" class="step">
-            <div class="progress">STEP 1 OF 3 · WHERE?</div>
+            <div class="progress">第 1 步 / 共 3 步 · 玩什么？</div>
             <div class="emoji">📍💞</div>
-            <h1>Where are we going?</h1>
-            <p>Pick our date vibe. Yes, you get to choose. I'm generous like that. 😌</p>
-            <div class="options" data-group="location"><button class="choice" data-value="Cozy café ☕">☕ Cozy
-                    café</button><button class="choice" data-value="Shopping mall 🛍️">🛍️ Shopping mall</button><button
-                    class="choice" data-value="Park / outdoors 🌳">🌳 Park / outdoors</button><button class="choice"
-                    data-value="Surprise me 🎁">🎁 Surprise me!</button></div><input class="custom" id="locationCustom"
-                placeholder="Or type a specific place (optional)" maxlength="100" aria-label="Specific location">
-            <div class="buttons"><button class="primary" data-next="food">Next: Food 🍕</button><button
-                    class="secondary runaway">Cancel 😈</button></div>
+            <h1>我们去玩什么？</h1>
+            <p>选一个我们的约会活动吧，你来决定！我就是这么大方。😌</p>
+            <div class="options" data-group="location"><button class="choice" data-value="karaoke 🎤">🎤
+                    karaoke</button><button class="choice" data-value="running 🏃">🏃 running</button><button
+                    class="choice" data-value="hiking 🥾">🥾 hiking</button><button class="choice"
+                    data-value="room tour 🏠">🏠 room tour</button></div><input class="custom" id="locationCustom"
+                placeholder="或者自己输入想去的（可选）" maxlength="100" aria-label="自定义活动">
+            <div class="buttons"><button class="primary grow" data-next="food">下一步：吃什么 🍕</button><button
+                    class="secondary shrinker">取消 😈</button></div>
             <div class="status" aria-live="polite"></div>
         </section>
+
+        <!-- 第2步：取消按钮会逃跑 -->
         <section id="food" class="step">
-            <div class="progress">STEP 2 OF 3 · FOOD</div>
-            <div class="emoji">🍣🍕</div>
-            <h1>What are we eating?</h1>
-            <p>Important compatibility test: can we agree on dinner? 👀</p>
-            <div class="options" data-group="food"><button class="choice" data-value="Japanese 🍣">🍣
-                    Japanese</button><button class="choice" data-value="Korean BBQ 🥩">🥩 Korean BBQ</button><button
-                    class="choice" data-value="Western / Italian 🍝">🍝 Western / Italian</button><button class="choice"
-                    data-value="Anything you pick 😋">😋 You pick!</button></div><input class="custom" id="foodCustom"
-                placeholder="Or suggest something else (optional)" maxlength="100" aria-label="Other food">
-            <div class="buttons"><button class="primary" data-next="when">Next: When? 📅</button><button
-                    class="secondary runaway">Cancel 😈</button></div><button class="back-link" data-back="location">←
-                Change location</button>
+            <div class="progress">第 2 步 / 共 3 步 · 吃什么？</div>
+            <div class="emoji">🍜🍕</div>
+            <h1>我们吃什么？</h1>
+            <p>重要的默契测试：我们能不能决定好晚饭？👀</p>
+            <div class="options" data-group="food"><button class="choice" data-value="coffee tea or me ☕">☕ coffee tea
+                    or me</button><button class="choice" data-value="中餐 🥢">🥢 中餐</button><button class="choice"
+                    data-value="西餐 🍝">🍝 西餐</button><button class="choice" data-value="room tour 🏠">🏠 room
+                    tour</button></div><input class="custom" id="foodCustom" placeholder="或者提议别的（可选）"
+                maxlength="100" aria-label="自定义食物">
+            <div class="buttons"><button class="primary" data-next="when">下一步：什么时候 📅</button><button
+                    class="secondary runaway">取消 😈</button></div><button class="back-link" data-back="location">←
+                重新选活动</button>
             <div class="status" aria-live="polite"></div>
         </section>
+
+        <!-- 第3步：取消按钮会变小，确认按钮变大 -->
         <section id="when" class="step">
-            <div class="progress">STEP 3 OF 3 · WHEN?</div>
+            <div class="progress">第 3 步 / 共 3 步 · 什么时候？</div>
             <div class="emoji">📅💌</div>
-            <h1>When's our date?</h1>
-            <p>Time to make this official(ish). Pick the day and time! ⏰</p>
+            <h1>我们什么时候约会？</h1>
+            <p>该把这件事定下来啦（差不多）。选个日期和时间吧！⏰</p>
             <div class="date-grid">
-                <div><label class="field-label" for="date">Date</label><input type="date" id="date"></div>
-                <div><label class="field-label" for="time">Time</label><input type="time" id="time" value="19:00"></div>
+                <div><label class="field-label" for="date">日期</label><input type="date" id="date"></div>
+                <div><label class="field-label" for="time">时间</label><input type="time" id="time" value="19:00"></div>
             </div>
-            <div class="buttons"><button class="primary" id="confirm">Confirm our date 💘</button><button
-                    class="secondary runaway">Cancel 😈</button></div>
-            <div class="status" aria-live="polite"></div><button class="back-link" data-back="food">← Change
-                food</button>
-            <div class="hint">No pressure… except the Cancel button has other plans.</div>
+            <div class="buttons"><button class="primary" id="confirm">确认约会 💘</button><button
+                    class="secondary" id="cancelWhen">取消 😈</button></div>
+            <div class="status" aria-live="polite"></div><button class="back-link" data-back="food">← 重新选吃的</button>
+            <div class="hint">不要有压力…只是取消按钮好像有自己的想法。</div>
         </section>
+
+        <!-- 完成：取消按钮会逃跑，分享按钮已移除 -->
         <section id="done" class="step">
             <div class="emoji">🥳💖</div>
-            <div class="tag">IT'S A DATE!</div>
-            <h1>YAAAAAY!! 💘</h1>
-            <p>Contract signed with zero legal authority. But I'm excited anyway! 😂</p>
+            <div class="tag">约会成功！</div>
+            <h1>耶耶耶！！💘</h1>
+            <p>这份合约没有任何法律效力，但我还是超开心！😂</p>
             <div class="summary" id="summary"></div>
-            <div class="buttons"><button class="primary" id="share">💌 Share our date plan</button><button
-                    class="secondary runaway">Cancel date 😈</button></div>
-            <div class="status" aria-live="polite">Send me this so I know where to show up! ✨</div>
-            <div class="hint">Your date preferences are saved to a private Google Sheet for the website owner.</div>
+            <div class="buttons"><button class="secondary runaway">取消约会 😈</button></div>
+            <div class="status" aria-live="polite">你的约会选择已经提交啦！💌</div>
+            <div class="hint">你的约会选择已保存到网站主人的私人 Google 表格。</div>
         </section>
     </main>
+    <div class="modal" id="warnModal" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
+        <div class="modal-card">
+            <div class="emoji">🚫😤</div>
+            <h1 id="warnTitle">不能cancel！</h1>
+            <p>取消功能已被永久禁用。<br>你只能点确认哦～ 💘</p>
+            <button class="primary" id="warnOk">好吧，我确认 💘</button>
+        </div>
+    </div>
     <script>
         // Paste your deployed Google Apps Script Web App URL here.
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo6vz82sLabPRlUQ-68GsLxy7rwVFMdPlqxKJMR6UpUk-4m-Wi9JOBsmuqA-ywOiFB/exec';
-        const steps = [...document.querySelectorAll('.step')], selections = { location: '', food: '' }; let attempts = 0, lastMove = 0; const lines = ['Nice try 😏', 'Nope! Too slow 🏃‍♀️', 'That button has commitment issues 💀', 'Are you seriously chasing it? 😂', 'Just press the pink button 💖', 'Cancellation is currently unavailable 😌', 'You almost got me! 🫣'];
-        function show(id) { document.querySelectorAll('.runaway').forEach(b => { b.classList.remove('escaping'); b.style.left = ''; b.style.top = '' }); steps.forEach(s => s.classList.toggle('active', s.id === id)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
-        function dodge(b) { const now = Date.now(); if (now - lastMove < 110) return; lastMove = now; attempts++; const w = b.offsetWidth, h = b.offsetHeight, pad = 12, maxX = Math.max(pad, innerWidth - w - pad), maxY = Math.max(pad, innerHeight - h - pad), current = b.getBoundingClientRect(); let x = pad, y = pad; for (let i = 0; i < 28; i++) { x = pad + Math.random() * Math.max(0, maxX - pad); y = pad + Math.random() * Math.max(0, maxY - pad); if (Math.hypot(x - current.left, y - current.top) > Math.min(180, innerWidth * .43)) break } b.classList.add('escaping'); b.style.left = x + 'px'; b.style.top = y + 'px'; const status = b.closest('section').querySelector('.status'); if (status) status.textContent = lines[(attempts - 1) % lines.length] }
-        document.querySelectorAll('.runaway').forEach(b => { b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') dodge(b) }); b.addEventListener('pointerdown', e => { e.preventDefault(); dodge(b) }); b.addEventListener('click', e => { e.preventDefault(); dodge(b) }); b.addEventListener('focus', () => dodge(b)); b.addEventListener('touchstart', e => { e.preventDefault(); dodge(b) }, { passive: false }) });
-        function confetti() { for (let i = 0; i < 90; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = ['#ff5797', '#ffc857', '#a48cff', '#7cdbc5', '#fff'][i % 5]; c.style.animationDelay = Math.random() * 1.1 + 's'; c.style.animationDuration = 2.2 + Math.random() * 2 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 5500) } }
+        const steps = [...document.querySelectorAll('.step')], selections = { location: '', food: '' };
+        let attempts = 0, lastMove = 0;
+        const lines = ['想得美 😏', '太慢啦！🏃‍♀️', '这个按钮害怕承诺 💀', '你真的在追它吗？😂', '还是点粉色的吧 💖', '暂不支持取消 😌', '差一点就抓到了！🫣'];
+        const shrinkLines = ['取消按钮变小了哦 👀', '它越来越小了… 🥺', '快看不见了 😳', '已经快消失了 🫥', '放弃吧，点粉色的 💖'];
+
+        function show(id) {
+            document.querySelectorAll('.runaway').forEach(b => { b.classList.remove('escaping'); b.style.left = ''; b.style.top = '' });
+            steps.forEach(s => s.classList.toggle('active', s.id === id));
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+
+        // Mode A: fly away
+        function dodge(b) {
+            const now = Date.now(); if (now - lastMove < 110) return; lastMove = now; attempts++;
+            const w = b.offsetWidth, h = b.offsetHeight, pad = 12,
+                maxX = Math.max(pad, innerWidth - w - pad), maxY = Math.max(pad, innerHeight - h - pad),
+                current = b.getBoundingClientRect();
+            let x = pad, y = pad;
+            for (let i = 0; i < 28; i++) {
+                x = pad + Math.random() * Math.max(0, maxX - pad);
+                y = pad + Math.random() * Math.max(0, maxY - pad);
+                if (Math.hypot(x - current.left, y - current.top) > Math.min(180, innerWidth * .43)) break
+            }
+            b.classList.add('escaping'); b.style.left = x + 'px'; b.style.top = y + 'px';
+            const status = b.closest('section').querySelector('.status');
+            if (status) status.textContent = lines[(attempts - 1) % lines.length]
+        }
+        document.querySelectorAll('.runaway').forEach(b => {
+            b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') dodge(b) });
+            b.addEventListener('pointerdown', e => { e.preventDefault(); dodge(b) });
+            b.addEventListener('click', e => { e.preventDefault(); dodge(b) });
+            b.addEventListener('focus', () => dodge(b));
+            b.addEventListener('touchstart', e => { e.preventDefault(); dodge(b) }, { passive: false })
+        });
+
+        // Mode B: cancel shrinks, next button grows
+        document.querySelectorAll('.shrinker').forEach(b => {
+            let count = 0;
+            b.addEventListener('click', () => {
+                const sec = b.closest('section'), next = sec.querySelector('.grow');
+                count++;
+                const s = Math.max(.3, 1 - count * .2);
+                const g = Math.min(1.7, 1 + count * .15);
+                b.style.setProperty('--s', s);
+                if (next) next.style.setProperty('--s', g);
+                sec.querySelector('.status').textContent = shrinkLines[Math.min(count - 1, shrinkLines.length - 1)]
+            })
+        });
+
+        // Step 3: cancel is blocked, user is forced to confirm
+        const warnModal = document.getElementById('warnModal');
+        document.getElementById('cancelWhen').addEventListener('click', () => warnModal.classList.add('open'));
+        document.getElementById('warnOk').addEventListener('click', () => {
+            warnModal.classList.remove('open');
+            document.getElementById('confirm').click()
+        });
+
+        function confetti() {
+            for (let i = 0; i < 90; i++) {
+                const c = document.createElement('div'); c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.background = ['#ff5797', '#ffc857', '#a48cff', '#7cdbc5', '#fff'][i % 5];
+                c.style.animationDelay = Math.random() * 1.1 + 's';
+                c.style.animationDuration = 2.2 + Math.random() * 2 + 's';
+                document.body.appendChild(c); setTimeout(() => c.remove(), 5500)
+            }
+        }
         document.getElementById('yes').addEventListener('click', () => { show('location'); confetti() });
-        document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => { const group = b.closest('[data-group]').dataset.group; selections[group] = b.dataset.value; b.parentElement.querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c === b)); document.getElementById(group + 'Custom').value = '' }));
-        document.querySelectorAll('.custom').forEach(input => input.addEventListener('input', () => { if (input.value.trim()) { const group = input.id.replace('Custom', ''); selections[group] = ''; document.querySelectorAll('[data-group="' + group + '"] .choice').forEach(b => b.classList.remove('selected')) } }));
+        document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+            const group = b.closest('[data-group]').dataset.group;
+            selections[group] = b.dataset.value;
+            b.parentElement.querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c === b));
+            document.getElementById(group + 'Custom').value = ''
+        }));
+        document.querySelectorAll('.custom').forEach(input => input.addEventListener('input', () => {
+            if (input.value.trim()) {
+                const group = input.id.replace('Custom', ''); selections[group] = '';
+                document.querySelectorAll('[data-group="' + group + '"] .choice').forEach(b => b.classList.remove('selected'))
+            }
+        }));
         function chosen(group) { return document.getElementById(group + 'Custom').value.trim() || selections[group] }
         document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
-        document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { const group = b.closest('section').id; if (!chosen(group)) { b.closest('section').querySelector('.status').textContent = 'Pick one first, pretty please! 🥺'; return } show(b.dataset.next) }));
-        const date = document.getElementById('date'); date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        function dateLabel() { const [y, m, d] = date.value.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }
-        function plan() { return `💘 IT'S A DATE! 💘\n📍 Place: ${chosen('location')}\n🍽️ Food: ${chosen('food')}\n📅 Date: ${dateLabel()}\n⏰ Time: ${document.getElementById('time').value}\n\nSee you there! 🥰` }
+        document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+            const group = b.closest('section').id;
+            if (!chosen(group)) { b.closest('section').querySelector('.status').textContent = '先选一个嘛，拜托啦！🥺'; return }
+            show(b.dataset.next)
+        }));
+        const date = document.getElementById('date');
+        date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        function dateLabel() {
+            const [y, m, d] = date.value.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('zh-CN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        }
         async function saveBookingToGoogleSheets() {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')) {
                 throw new Error('Please add your Google Apps Script Web App URL in index.html first.');
@@ -432,7 +577,6 @@
                 time: document.getElementById('time').value
             };
             // Apps Script accepts this simple request without a CORS preflight.
-            // no-cors means the browser cannot read Google's response, but it can send the submission.
             await fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
@@ -444,35 +588,42 @@
         document.getElementById('confirm').addEventListener('click', async () => {
             const status = document.querySelector('#when .status');
             const confirmButton = document.getElementById('confirm');
-            if (!date.value || !document.getElementById('time').value) { status.textContent = 'Pick a date AND a time first! 🥺'; return; }
-            if (date.value < date.min) { status.textContent = 'Time travel is not part of this date! 🛸'; return; }
-            if (!chosen('location') || !chosen('food')) { status.textContent = 'Please choose a location and food first! 🥺'; return; }
+            if (!date.value || !document.getElementById('time').value) { status.textContent = '请先选好日期和时间！🥺'; return; }
+            if (date.value < date.min) { status.textContent = '约会不包含时光旅行哦！🛸'; return; }
+            if (!chosen('location') || !chosen('food')) { status.textContent = '请先选好活动和吃的！🥺'; return; }
 
             confirmButton.disabled = true;
-            confirmButton.textContent = 'Saving your date... 💌';
+            confirmButton.textContent = '正在保存… 💌';
             try {
                 await saveBookingToGoogleSheets();
                 const box = document.getElementById('summary');
                 box.replaceChildren();
-                [['📍 Location', chosen('location')], ['🍽️ Food', chosen('food')], ['📅 Date', dateLabel()], ['⏰ Time', document.getElementById('time').value]].forEach(([label, value]) => {
+                [['📍 活动', chosen('location')], ['🍽️ 吃的', chosen('food')], ['📅 日期', dateLabel()], ['⏰ 时间', document.getElementById('time').value]].forEach(([label, value]) => {
                     const div = document.createElement('div'), b = document.createElement('b');
-                    b.textContent = label + ': ';
+                    b.textContent = label + '：';
                     div.append(b, document.createTextNode(value));
                     box.append(div);
                 });
                 show('done');
                 confetti();
-                document.querySelector('#done .status').textContent = 'Your date preferences have been submitted! 💌';
+                document.querySelector('#done .status').textContent = '你的约会选择已经提交啦！💌';
             } catch (error) {
-                status.textContent = 'Could not submit right now. Please try again. 🥺';
+                status.textContent = '暂时提交不了，请再试一次。🥺';
                 console.error('Google Sheets submission error:', error);
             } finally {
                 confirmButton.disabled = false;
-                confirmButton.textContent = 'Confirm our date 💘';
+                confirmButton.textContent = '确认约会 💘';
             }
         });
-        document.getElementById('share').addEventListener('click', async () => { const message = plan(); if (navigator.share) { try { await navigator.share({ title: "It's a date! 💘", text: message }); return } catch (e) { if (e.name === 'AbortError') return } } try { await navigator.clipboard.writeText(message); document.querySelector('#done .status').textContent = 'Copied! Send it to your date 💌' } catch (e) { document.querySelector('#done .status').textContent = 'Screenshot the plan and send it! 📸' } });
-        for (let i = 0; i < 17; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = ['💗', '💕', '💖', '✨'][i % 4]; h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = 12 + Math.random() * 20 + 'px'; h.style.animationDelay = -Math.random() * 10 + 's'; h.style.animationDuration = 7 + Math.random() * 8 + 's'; document.body.appendChild(h) }
+        for (let i = 0; i < 17; i++) {
+            const h = document.createElement('span'); h.className = 'heart';
+            h.textContent = ['💗', '💕', '💖', '✨'][i % 4];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = 12 + Math.random() * 20 + 'px';
+            h.style.animationDelay = -Math.random() * 10 + 's';
+            h.style.animationDuration = 7 + Math.random() * 8 + 's';
+            document.body.appendChild(h)
+        }
     </script>
 </body>
 
