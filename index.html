@@ -4,12 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffedf4">
-    <title>一个很重要的问题 💌</title>
+    <meta name="theme-color" content="#0a0206">
+    <title>一个很危险的问题 🌹</title>
     <style>
         :root {
-            font-family: ui-rounded, 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-            color: #653449
+            --bg: #0a0206;
+            --line: #4a1426;
+            --crimson: #e11d48;
+            --crimson-d: #9f1239;
+            --gold: #d4a24c;
+            --text: #f3dfe5;
+            --muted: #b48a96;
+            font-family: 'Playfair Display', 'Songti SC', 'Noto Serif SC', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;
+            color: var(--text);
+            color-scheme: dark
         }
 
         * {
@@ -19,7 +27,7 @@
         body {
             margin: 0;
             min-height: 100svh;
-            background: radial-gradient(circle at 20% 20%, #fff 0, #ffe8f1 50%, #ffd5e5 100%);
+            background: radial-gradient(circle at 20% 10%, #3b0a1c 0, #1a0610 40%, var(--bg) 100%);
             display: grid;
             place-items: center;
             overflow-x: hidden;
@@ -28,10 +36,11 @@
 
         .heart {
             position: fixed;
-            opacity: .5;
+            opacity: .35;
             animation: float 9s linear infinite;
             pointer-events: none;
-            z-index: 0
+            z-index: 0;
+            filter: drop-shadow(0 0 6px #e11d48aa)
         }
 
         @keyframes float {
@@ -48,17 +57,18 @@
             position: relative;
             width: min(92vw, 540px);
             padding: 36px 25px 30px;
-            background: #ffffffeb;
-            border: 2px solid white;
-            border-radius: 32px;
-            box-shadow: 0 24px 80px #c85d8840;
+            background: linear-gradient(160deg, #1f0913ee, #0e0409f2);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: 0 0 0 1px #d4a24c22 inset, 0 24px 90px #e11d4838, 0 0 60px #9f123922;
             text-align: center;
             z-index: 2
         }
 
         .emoji {
             font-size: 64px;
-            animation: bob 2.5s ease-in-out infinite
+            animation: bob 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px #e11d4888)
         }
 
         @keyframes bob {
@@ -69,26 +79,65 @@
 
         .tag {
             display: inline-block;
-            padding: 7px 15px;
+            padding: 7px 16px;
             border-radius: 50px;
-            background: #ffe1ed;
-            color: #d94b83;
-            font-weight: 800;
+            border: 1px solid #d4a24c66;
+            background: #d4a24c14;
+            color: var(--gold);
+            font-weight: 700;
             font-size: 12px;
-            letter-spacing: 1.2px
+            letter-spacing: 2px
+        }
+
+        .datebadge {
+            display: inline-block;
+            margin: 4px auto 16px;
+            padding: 11px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--gold);
+            background: linear-gradient(135deg, #d4a24c22, #e11d4822);
+            color: #fff;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 24px #d4a24c33
+        }
+
+        .datebadge b {
+            color: var(--gold);
+            font-size: 18px
+        }
+
+        .notice {
+            margin: 4px auto 16px;
+            max-width: 390px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px dashed #d4a24c88;
+            background: #d4a24c12;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 14px
+        }
+
+        .notice b {
+            color: var(--gold)
         }
 
         h1 {
-            font-size: clamp(27px, 6vw, 42px);
-            line-height: 1.15;
-            margin: 19px 0 12px
+            font-size: clamp(27px, 6vw, 40px);
+            line-height: 1.2;
+            margin: 19px 0 12px;
+            color: #fff;
+            text-shadow: 0 0 22px #e11d4866;
+            font-weight: 700
         }
 
         p {
-            line-height: 1.6;
-            color: #9b6c80;
+            line-height: 1.7;
+            color: var(--muted);
             margin: 0 auto 20px;
-            max-width: 390px
+            max-width: 390px;
+            font-style: italic
         }
 
         .buttons {
@@ -104,25 +153,27 @@
             border: 0;
             border-radius: 999px;
             padding: 15px 24px;
-            font: 800 15px ui-rounded, 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            font: 700 15px 'Songti SC', 'Noto Serif SC', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;
             cursor: pointer;
             touch-action: manipulation;
             transition: transform .18s, box-shadow .18s
         }
 
         button.primary {
-            background: linear-gradient(135deg, #ff5a98, #ee367d);
-            color: white;
-            box-shadow: 0 10px 25px #ff5a9860
+            background: linear-gradient(135deg, var(--crimson-d), var(--crimson));
+            color: #fff;
+            box-shadow: 0 0 0 1px #ff6b8a55 inset, 0 10px 28px #e11d4866
         }
 
         button.primary:hover {
-            transform: scale(1.04)
+            transform: scale(1.04);
+            box-shadow: 0 0 0 1px #ff6b8a88 inset, 0 12px 36px #e11d4899
         }
 
         button.secondary {
-            background: #f4e7ed;
-            color: #946779
+            background: #26101a;
+            color: var(--muted);
+            border: 1px solid var(--line)
         }
 
         /* Cancel mode A: button flies away */
@@ -134,7 +185,7 @@
         .runaway.escaping {
             position: fixed;
             transition: left .13s ease-out, top .13s ease-out;
-            box-shadow: 0 8px 20px #b4638530
+            box-shadow: 0 8px 24px #000a
         }
 
         /* Cancel mode B: cancel shrinks, next button grows */
@@ -151,54 +202,19 @@
             -webkit-user-select: none
         }
 
-        .modal {
-            position: fixed;
-            inset: 0;
-            display: none;
-            place-items: center;
-            background: #653449aa;
-            z-index: 50;
-            padding: 20px
-        }
-
-        .modal.open {
-            display: grid
-        }
-
-        .modal-card {
-            width: min(92vw, 380px);
-            background: white;
-            border-radius: 28px;
-            padding: 28px 22px;
-            text-align: center;
-            box-shadow: 0 24px 80px #c85d8860;
-            animation: pop .25s ease-out
-        }
-
-        .modal-card h1 {
-            margin: 12px 0 10px;
-            color: #d94b83
-        }
-
-        @keyframes pop {
-            from {
-                transform: scale(.7);
-                opacity: 0
-            }
-        }
-
         .status {
             min-height: 23px;
             font-size: 13px;
             font-weight: 700;
-            color: #d24d82;
+            color: var(--crimson);
             margin-top: 10px
         }
 
         .footer {
             font-size: 12px;
-            color: #b98a9e;
-            margin-top: 11px
+            color: #8a6672;
+            margin-top: 11px;
+            font-style: italic
         }
 
         .step {
@@ -211,9 +227,9 @@
 
         .progress {
             font-size: 12px;
-            color: #d94b83;
-            font-weight: 800;
-            letter-spacing: .5px;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 1.5px;
             margin: 0 0 10px
         }
 
@@ -225,9 +241,9 @@
         }
 
         .choice {
-            border: 2px solid #f6d5e2;
-            background: #fff8fb;
-            color: #71445a;
+            border: 1px solid var(--line);
+            background: #1d0b14;
+            color: var(--text);
             border-radius: 18px;
             min-height: 65px;
             padding: 10px 9px;
@@ -236,68 +252,43 @@
         }
 
         .choice.selected {
-            border-color: #f24789;
-            background: #ffe1ed;
-            color: #be316d;
-            box-shadow: 0 0 0 2px #ffd4e5 inset
+            border-color: var(--crimson);
+            background: #3a0d1e;
+            color: #fff;
+            box-shadow: 0 0 0 1px var(--gold) inset, 0 0 22px #e11d4855
         }
 
         .choice:hover {
-            transform: translateY(-2px)
+            transform: translateY(-2px);
+            border-color: #8a2142
         }
 
         .custom {
             width: 100%;
-            border: 2px solid #f6d5e2;
+            border: 1px solid var(--line);
             border-radius: 14px;
             padding: 13px 15px;
             font: inherit;
-            color: #653449;
-            background: white;
+            color: var(--text);
+            background: #12060c;
             outline: none;
             margin: 3px 0 15px
         }
 
         .custom:focus {
-            border-color: #f24789
+            border-color: var(--crimson);
+            box-shadow: 0 0 14px #e11d4844
         }
 
         .custom::placeholder {
-            color: #bc9dac
-        }
-
-        label.field-label {
-            display: block;
-            text-align: left;
-            color: #946779;
-            font-weight: 800;
-            font-size: 13px;
-            margin: 12px 0 6px
-        }
-
-        input[type=date],
-        input[type=time] {
-            width: 100%;
-            border: 2px solid #f6d5e2;
-            border-radius: 14px;
-            padding: 13px;
-            font: inherit;
-            color: #653449;
-            background: white;
-            min-width: 0
-        }
-
-        .date-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            text-align: left;
-            margin-bottom: 15px
+            color: #7c5a66
         }
 
         .summary {
-            background: #fff4f8;
-            border-radius: 20px;
+            background: #12060c;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--crimson);
+            border-radius: 18px;
             padding: 20px;
             text-align: left;
             margin: 19px 0;
@@ -306,13 +297,14 @@
         }
 
         .summary b {
-            color: #d83c7a
+            color: var(--gold)
         }
 
         .hint {
             font-size: 12px;
-            color: #ab7991;
-            margin-top: 8px
+            color: #8a6672;
+            margin-top: 8px;
+            font-style: italic
         }
 
         .confetti {
@@ -356,10 +348,6 @@
             .emoji {
                 font-size: 55px
             }
-
-            .date-grid {
-                grid-template-columns: 1fr
-            }
         }
 
         .back-link {
@@ -367,7 +355,7 @@
             margin: 8px auto 0;
             padding: 8px 12px;
             background: transparent;
-            color: #ac6a88;
+            color: #a06a7e;
             font-size: 13px;
             font-weight: 700;
             text-decoration: underline;
@@ -376,7 +364,7 @@
         }
 
         .back-link:hover {
-            color: #ed3f84
+            color: var(--gold)
         }
 
         .runaway {
@@ -391,10 +379,11 @@
     <main>
         <!-- 邀请：取消按钮会逃跑 -->
         <section id="invite" class="step active">
-            <div class="emoji">🥹💐</div>
-            <div class="tag">正式约会邀请</div>
-            <h1>要不要和我去约会？💗</h1>
-            <p>我保证有好吃的、很冷的笑话，还有一个会偷吃你薯条的人。🍟</p>
+            <div class="emoji">😈🌹</div>
+            <div class="tag">专属邀请 · 仅限一晚</div>
+            <h1>要不要和我去约会？🖤</h1>
+            <div class="datebadge">📅 <b>2026年12月6日</b> · 星期日</div>
+            <p>请把这一天留给我。我保证有好吃的、有点危险的笑话，还有一个会偷吃你薯条的人。🍟</p>
             <div class="buttons"><button class="primary" id="yes">可以啊 我很乐意 💖</button><button
                     class="secondary runaway">我才不要！🙄</button></div>
             <div class="status" aria-live="polite">想清楚再选哦… 👀</div>
@@ -404,15 +393,15 @@
         <!-- 第1步：取消按钮会变小，下一步按钮变大 -->
         <section id="location" class="step">
             <div class="progress">第 1 步 / 共 3 步 · 玩什么？</div>
-            <div class="emoji">📍💞</div>
+            <div class="emoji">📍🔥</div>
             <h1>我们去玩什么？</h1>
-            <p>选一个我们的约会活动吧，你来决定！我就是这么大方。😌</p>
+            <p>12月6日，星期日。选一个属于我们的夜晚吧，你来决定。😌</p>
             <div class="options" data-group="location"><button class="choice" data-value="karaoke 🎤">🎤
-                    karaoke</button><button class="choice" data-value="跑步 🏃">🏃 跑步</button><button
-                    class="choice" data-value="爬山or攀岩 🥾">🥾 爬山or攀岩</button><button class="choice"
+                    karaoke</button><button class="choice" data-value="running 🏃">🏃 running</button><button
+                    class="choice" data-value="hiking 🥾">🥾 hiking</button><button class="choice"
                     data-value="room tour 🏠">🏠 room tour</button></div><input class="custom" id="locationCustom"
                 placeholder="或者自己输入想去的（可选）" maxlength="100" aria-label="自定义活动">
-            <div class="buttons"><button class="primary grow" data-next="food">下一步：吃什么 🍕</button><button
+            <div class="buttons"><button class="primary grow" data-next="food">下一步：吃什么 🍷</button><button
                     class="secondary shrinker">取消 😈</button></div>
             <div class="status" aria-live="polite"></div>
         </section>
@@ -420,63 +409,76 @@
         <!-- 第2步：取消按钮会逃跑 -->
         <section id="food" class="step">
             <div class="progress">第 2 步 / 共 3 步 · 吃什么？</div>
-            <div class="emoji">🍜🍕</div>
+            <div class="emoji">🍷🍽️</div>
             <h1>我们吃什么？</h1>
-            <p>重要的默契测试：我们能不能决定好晚饭？👀</p>
+            <p>重要的默契测试：我们能不能决定好晚餐？👀</p>
             <div class="options" data-group="food"><button class="choice" data-value="coffee tea or me ☕">☕ coffee tea
                     or me</button><button class="choice" data-value="中餐 🥢">🥢 中餐</button><button class="choice"
                     data-value="西餐 🍝">🍝 西餐</button><button class="choice" data-value="room tour 🏠">🏠 room
                     tour</button></div><input class="custom" id="foodCustom" placeholder="或者提议别的（可选）"
                 maxlength="100" aria-label="自定义食物">
-            <div class="buttons"><button class="primary" data-next="when">下一步：什么时候 📅</button><button
+            <div class="buttons"><button class="primary" data-next="outfit">下一步：穿什么 👗</button><button
                     class="secondary runaway">取消 😈</button></div><button class="back-link" data-back="location">←
                 重新选活动</button>
             <div class="status" aria-live="polite"></div>
         </section>
 
-        <!-- 第3步：取消按钮会变小，确认按钮变大 -->
-        <section id="when" class="step">
-            <div class="progress">第 3 步 / 共 3 步 · 什么时候？</div>
-            <div class="emoji">📅💌</div>
-            <h1>我们什么时候约会？</h1>
-            <p>该把这件事定下来啦（差不多）。选个日期和时间吧！⏰</p>
-            <div class="date-grid">
-                <div><label class="field-label" for="date">日期</label><input type="date" id="date"></div>
-                <div><label class="field-label" for="time">时间</label><input type="time" id="time" value="19:00"></div>
-            </div>
-            <div class="buttons"><button class="primary" id="confirm">确认约会 💘</button><button
-                    class="secondary" id="cancelWhen">取消 😈</button></div>
-            <div class="status" aria-live="polite"></div><button class="back-link" data-back="food">← 重新选吃的</button>
-            <div class="hint">不要有压力…只是取消按钮好像有自己的想法。</div>
+        <!-- 第3步：取消按钮会变小，下一步按钮变大 -->
+        <section id="outfit" class="step">
+            <div class="progress">第 3 步 / 共 3 步 · 穿什么？</div>
+            <div class="emoji">👗🖤</div>
+            <h1>约会当天想要穿什么颜色的服装？</h1>
+            <p>12月6日那天，我想知道你会以什么颜色出现在我眼前。😏</p>
+            <div class="options" data-group="outfit"><button class="choice" data-value="黑色 🖤">🖤 黑色</button><button
+                    class="choice" data-value="红色 ❤️">❤️ 红色</button><button class="choice"
+                    data-value="白色 🤍">🤍 白色</button><button class="choice" data-value="蓝色 💙">💙 蓝色</button></div><input
+                class="custom" id="outfitCustom" placeholder="或者写别的颜色（可选）" maxlength="100" aria-label="自定义颜色">
+            <div class="buttons"><button class="primary grow" data-next="girlfriend">下一步：最后一个问题 💌</button><button
+                    class="secondary shrinker">取消 😈</button></div><button class="back-link" data-back="food">←
+                重新选吃的</button>
+            <div class="status" aria-live="polite"></div>
         </section>
 
-        <!-- 完成：取消按钮会逃跑，分享按钮已移除 -->
-        <section id="done" class="step">
-            <div class="emoji">🥳💖</div>
-            <div class="tag">约会成功！</div>
-            <h1>耶耶耶！！💘</h1>
-            <p>这份合约没有任何法律效力，但我还是超开心！😂</p>
+        <!-- 最后一步：女朋友问题（没有逃跑按钮，认真问） -->
+        <section id="girlfriend" class="step">
+            <div class="emoji">🌹💍</div>
+            <div class="tag">最后一个问题</div>
+            <h1>可以做我的女朋友吗？</h1>
+            <div class="datebadge">📅 <b>2026年12月6日</b> · 星期日</div>
+            <div class="notice">🕊️ 这<b>不是正式告白</b>，只是想先知道：<br>你准备好做我的女朋友了吗？</div>
+            <p>没有压力，也没有标准答案。我只想知道你真实的感受。🖤</p>
+            <div class="options" data-group="gf"><button class="choice" data-value="我也一直在等你问 💖">💖 我也一直在等你问</button><button
+                    class="choice" data-value="愿意呀，慢慢来 🌙">🌙 愿意呀，慢慢来</button><button class="choice"
+                    data-value="有点太早了，再了解一下 🕯️">🕯️ 有点太早了，想再了解一下</button><button class="choice"
+                    data-value="我想先聊聊 💬">💬 我想先聊聊</button></div><input class="custom" id="gfNote"
+                placeholder="想对我说的话（可选）" maxlength="200" aria-label="想说的话">
+            <div class="buttons"><button class="primary" id="gfSubmit">把答案交给他 💌</button></div><button
+                class="back-link" data-back="outfit">← 重新选颜色</button>
+            <div class="status" aria-live="polite"></div>
+            <div class="hint">不管你怎么选，我都会认真对待。</div>
+        </section>
+
+        <!-- 完成：取消按钮会逃跑 -->
+        <section id="final" class="step">
+            <div class="emoji" id="finalEmoji">🌹</div>
+            <div class="tag">答案已送达</div>
+            <h1 id="finalTitle">谢谢你。</h1>
+            <p id="finalText"></p>
+            <div class="datebadge">📅 记住这一天：<b>2026年12月6日</b> · 星期日</div>
             <div class="summary" id="summary"></div>
             <div class="buttons"><button class="secondary runaway">取消约会 😈</button></div>
-            <div class="status" aria-live="polite">你的约会选择已经提交啦！💌</div>
-            <div class="hint">你的约会选择已保存到网站主人的私人 Google 表格。</div>
+            <div class="status" aria-live="polite">你的回答已经送达啦！💌</div>
+            <div class="hint">你的回答已保存到网站主人的私人 Google 表格。</div>
         </section>
     </main>
-    <div class="modal" id="warnModal" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
-        <div class="modal-card">
-            <div class="emoji">🚫😤</div>
-            <h1 id="warnTitle">不能cancel！</h1>
-            <p>取消功能已被永久禁用。<br>你只能点确认哦～ 💘</p>
-            <button class="primary" id="warnOk">好吧，我确认 💘</button>
-        </div>
-    </div>
     <script>
         // Paste your deployed Google Apps Script Web App URL here.
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo6vz82sLabPRlUQ-68GsLxy7rwVFMdPlqxKJMR6UpUk-4m-Wi9JOBsmuqA-ywOiFB/exec';
-        const steps = [...document.querySelectorAll('.step')], selections = { location: '', food: '' };
+        const DATE_ISO = '2026-12-06', DATE_LABEL = '2026年12月6日 · 星期日';
+        const steps = [...document.querySelectorAll('.step')], selections = { location: '', food: '', outfit: '', gf: '' };
         let attempts = 0, lastMove = 0;
-        const lines = ['想得美 😏', '太慢啦！🏃‍♀️', '这个按钮害怕承诺 💀', '你真的在追它吗？😂', '还是点粉色的吧 💖', '暂不支持取消 😌', '差一点就抓到了！🫣'];
-        const shrinkLines = ['取消按钮变小了哦 👀', '它越来越小了… 🥺', '快看不见了 😳', '已经快消失了 🫥', '放弃吧，点粉色的 💖'];
+        const lines = ['想得美 😏', '太慢啦！🏃‍♀️', '这个按钮害怕承诺 💀', '你真的在追它吗？😂', '还是点红色的吧 🔥', '暂不支持取消 😌', '差一点就抓到了！🫣'];
+        const shrinkLines = ['取消按钮变小了哦 👀', '它越来越小了… 🥺', '快看不见了 😳', '已经快消失了 🫥', '放弃吧，点红色的 🔥'];
 
         function show(id) {
             document.querySelectorAll('.runaway').forEach(b => { b.classList.remove('escaping'); b.style.left = ''; b.style.top = '' });
@@ -522,19 +524,11 @@
             })
         });
 
-        // Step 3: cancel is blocked, user is forced to confirm
-        const warnModal = document.getElementById('warnModal');
-        document.getElementById('cancelWhen').addEventListener('click', () => warnModal.classList.add('open'));
-        document.getElementById('warnOk').addEventListener('click', () => {
-            warnModal.classList.remove('open');
-            document.getElementById('confirm').click()
-        });
-
         function confetti() {
             for (let i = 0; i < 90; i++) {
                 const c = document.createElement('div'); c.className = 'confetti';
                 c.style.left = Math.random() * 100 + 'vw';
-                c.style.background = ['#ff5797', '#ffc857', '#a48cff', '#7cdbc5', '#fff'][i % 5];
+                c.style.background = ['#e11d48', '#d4a24c', '#9f1239', '#ff6b8a', '#fff'][i % 5];
                 c.style.animationDelay = Math.random() * 1.1 + 's';
                 c.style.animationDuration = 2.2 + Math.random() * 2 + 's';
                 document.body.appendChild(c); setTimeout(() => c.remove(), 5500)
@@ -545,79 +539,67 @@
             const group = b.closest('[data-group]').dataset.group;
             selections[group] = b.dataset.value;
             b.parentElement.querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c === b));
-            document.getElementById(group + 'Custom').value = ''
+            const ci = document.getElementById(group + 'Custom'); if (ci) ci.value = ''
         }));
         document.querySelectorAll('.custom').forEach(input => input.addEventListener('input', () => {
-            if (input.value.trim()) {
+            if (input.value.trim() && input.id.endsWith('Custom')) {
                 const group = input.id.replace('Custom', ''); selections[group] = '';
                 document.querySelectorAll('[data-group="' + group + '"] .choice').forEach(b => b.classList.remove('selected'))
             }
         }));
-        function chosen(group) { return document.getElementById(group + 'Custom').value.trim() || selections[group] }
+        function chosen(group) { const ci = document.getElementById(group + 'Custom'); return (ci && ci.value.trim()) || selections[group] }
         document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
         document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
             const group = b.closest('section').id;
             if (!chosen(group)) { b.closest('section').querySelector('.status').textContent = '先选一个嘛，拜托啦！🥺'; return }
             show(b.dataset.next)
         }));
-        const date = document.getElementById('date');
-        date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        function dateLabel() {
-            const [y, m, d] = date.value.split('-').map(Number);
-            return new Date(y, m - 1, d).toLocaleDateString('zh-CN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
-        }
-        async function saveBookingToGoogleSheets() {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')) {
-                throw new Error('Please add your Google Apps Script Web App URL in index.html first.');
-            }
-            const payload = {
-                location: chosen('location'),
-                food: chosen('food'),
-                date: date.value,
-                time: document.getElementById('time').value
-            };
-            // Apps Script accepts this simple request without a CORS preflight.
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            });
-        }
 
-        document.getElementById('confirm').addEventListener('click', async () => {
-            const status = document.querySelector('#when .status');
-            const confirmButton = document.getElementById('confirm');
-            if (!date.value || !document.getElementById('time').value) { status.textContent = '请先选好日期和时间！🥺'; return; }
-            if (date.value < date.min) { status.textContent = '约会不包含时光旅行哦！🛸'; return; }
-            if (!chosen('location') || !chosen('food')) { status.textContent = '请先选好活动和吃的！🥺'; return; }
-
-            confirmButton.disabled = true;
-            confirmButton.textContent = '正在保存… 💌';
+        // Final question: girlfriend (also submits the whole booking)
+        const gfReplies = {
+            '我也一直在等你问 💖': ['🥹💖', '我就知道。', '那我就当你准备好了。12月6日见面时，我再正式问你一次。🌹'],
+            '愿意呀，慢慢来 🌙': ['🌙🌹', '好，慢慢来。', '谢谢你愿意给我机会。12月6日，我会好好珍惜每一步。🌙'],
+            '有点太早了，再了解一下 🕯️': ['🕯️🖤', '谢谢你的坦白。', '我一点也不着急。12月6日我们继续约会、继续了解，等你准备好。🕯️'],
+            '我想先聊聊 💬': ['💬🖤', '好，我们聊聊。', '你想说什么都可以，我随时都在。12月6日见。💬']
+        };
+        document.getElementById('gfSubmit').addEventListener('click', async () => {
+            const status = document.querySelector('#girlfriend .status'), btn = document.getElementById('gfSubmit');
+            const answer = selections.gf, note = document.getElementById('gfNote').value.trim();
+            if (!answer) { status.textContent = '请先选一个答案，我会认真看的。🥺'; return; }
+            btn.disabled = true; btn.textContent = '正在送出… 💌';
             try {
-                await saveBookingToGoogleSheets();
+                if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')) throw new Error('Missing Google Apps Script URL');
+                // Apps Script accepts this simple request without a CORS preflight.
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        location: chosen('location'), food: chosen('food'), outfit: chosen('outfit'),
+                        date: DATE_ISO, answer, note
+                    })
+                });
                 const box = document.getElementById('summary');
                 box.replaceChildren();
-                [['📍 活动', chosen('location')], ['🍽️ 吃的', chosen('food')], ['📅 日期', dateLabel()], ['⏰ 时间', document.getElementById('time').value]].forEach(([label, value]) => {
+                [['📍 活动', chosen('location')], ['🍽️ 吃的', chosen('food')], ['👗 服装颜色', chosen('outfit')], ['📅 日期', DATE_LABEL]].forEach(([label, value]) => {
                     const div = document.createElement('div'), b = document.createElement('b');
                     b.textContent = label + '：';
                     div.append(b, document.createTextNode(value));
                     box.append(div);
                 });
-                show('done');
-                confetti();
-                document.querySelector('#done .status').textContent = '你的约会选择已经提交啦！💌';
-            } catch (error) {
-                status.textContent = '暂时提交不了，请再试一次。🥺';
-                console.error('Google Sheets submission error:', error);
-            } finally {
-                confirmButton.disabled = false;
-                confirmButton.textContent = '确认约会 💘';
-            }
+                const r = gfReplies[answer] || ['🌹', '谢谢你。', '我收到你的答案了。12月6日见。'];
+                document.getElementById('finalEmoji').textContent = r[0];
+                document.getElementById('finalTitle').textContent = r[1];
+                document.getElementById('finalText').textContent = r[2];
+                show('final');
+                if (answer.startsWith('我也') || answer.startsWith('愿意')) confetti();
+            } catch (e) {
+                status.textContent = '暂时送不出去，请再试一次。🥺'; console.error(e);
+            } finally { btn.disabled = false; btn.textContent = '把答案交给他 💌'; }
         });
+
         for (let i = 0; i < 17; i++) {
             const h = document.createElement('span'); h.className = 'heart';
-            h.textContent = ['💗', '💕', '💖', '✨'][i % 4];
+            h.textContent = ['🌹', '🔥', '🖤', '✨', '🥀'][i % 5];
             h.style.left = Math.random() * 100 + 'vw';
             h.style.fontSize = 12 + Math.random() * 20 + 'px';
             h.style.animationDelay = -Math.random() * 10 + 's';
