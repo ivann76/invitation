@@ -336,6 +336,23 @@
             min-height: 0
         }
 
+        /* Sending spinner */
+        .spinner {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 4px;
+            border-radius: 50%;
+            border: 4px solid #f5b30033;
+            border-top-color: #f5b301;
+            animation: spin .9s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
         /* Danmaku (bullet comments) for step 3 cancel */
         .danmaku {
             position: fixed;
@@ -647,6 +664,15 @@
         </div>
     </div>
 
+    <!-- 送出中提示：请不要关闭页面 -->
+    <div class="warn-overlay" id="sendingOverlay" role="alertdialog" aria-modal="true" aria-labelledby="sendingTitle">
+        <div class="warn-box">
+            <div class="spinner" aria-hidden="true"></div>
+            <div class="warn-title" id="sendingTitle">正在送出…</div>
+            <p class="warn-text">答案正在送到他手里 💌<br><b>请先不要关闭或离开页面</b><br>等一下下就好 🥺</p>
+        </div>
+    </div>
+
     <!-- 确认弹窗（第2步取消）：两个按钮都是“不取消” -->
     <div class="warn-overlay" id="cancelOverlay" role="alertdialog" aria-modal="true" aria-labelledby="cancelTitle">
         <div class="warn-box">
@@ -751,22 +777,30 @@
             '有点太早了，再了解一下 🕯️': ['🕯️🖤', '谢谢你的坦白。', '我一点也不着急。12月6日我们继续约会、继续了解，等你准备好。🕯️'],
             '我想先聊聊 💬': ['💬🖤', '好，我们聊聊。', '你想说什么都可以，我随时都在。12月6日见。💬']
         };
+        const sendingOverlay = document.getElementById('sendingOverlay');
+        const leaveGuard = e => { e.preventDefault(); e.returnValue = ''; };
         document.getElementById('gfSubmit').addEventListener('click', async () => {
             const status = document.querySelector('#girlfriend .status'), btn = document.getElementById('gfSubmit');
             const answer = selections.gf, note = document.getElementById('gfNote').value.trim();
             if (!answer) { status.textContent = '请先选一个答案，我会认真看的。🥺'; return; }
             btn.disabled = true; btn.textContent = '正在送出… 💌';
+            sendingOverlay.classList.add('show');
+            window.addEventListener('beforeunload', leaveGuard);
             try {
                 if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')) throw new Error('Missing Google Apps Script URL');
                 // Apps Script accepts this simple request without a CORS preflight.
-                await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST', mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        location: chosen('location'), food: chosen('food'), outfit: chosen('outfit'),
-                        date: DATE_ISO, answer, note
-                    })
-                });
+                // Keep the "don't close" notice visible for at least 1.8s so it can be read.
+                await Promise.all([
+                    fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST', mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            location: chosen('location'), food: chosen('food'), outfit: chosen('outfit'),
+                            date: DATE_ISO, answer, note
+                        })
+                    }),
+                    new Promise(r => setTimeout(r, 1800))
+                ]);
                 const box = document.getElementById('summary');
                 box.replaceChildren();
                 [['📍 活动', chosen('location')], ['🍽️ 吃的', chosen('food')], ['👗 服装颜色', chosen('outfit')], ['📅 日期', DATE_LABEL]].forEach(([label, value]) => {
@@ -783,7 +817,11 @@
                 if (answer.startsWith('我也') || answer.startsWith('愿意')) confetti();
             } catch (e) {
                 status.textContent = '暂时送不出去，请再试一次。🥺'; console.error(e);
-            } finally { btn.disabled = false; btn.textContent = '把答案交给他 💌'; }
+            } finally {
+                sendingOverlay.classList.remove('show');
+                window.removeEventListener('beforeunload', leaveGuard);
+                btn.disabled = false; btn.textContent = '把答案交给他 💌';
+            }
         });
 
         // The "no" button is not a real button: it only pops up a warning
